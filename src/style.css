@@ -1,0 +1,222 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ----------------------------------------------------
+   Global Custom Styles
+   ---------------------------------------------------- */
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+/* Industrial Grid Background */
+.industrial-grid {
+    background-image: linear-gradient(rgba(0, 42, 88, 0.05) 1px, transparent 1px), 
+                      linear-gradient(90deg, rgba(0, 42, 88, 0.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+
+/* Glassmorphism Navigation */
+.glass-nav {
+    background: rgba(249, 249, 252, 0.1);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-nav.scrolled {
+    background: rgba(249, 249, 252, 0.9);
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+/* Scroll Revelations */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+
+/* Parallax Image Effect */
+.parallax-container {
+    overflow: hidden;
+    position: relative;
+}
+
+.parallax-img {
+    transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+}
+
+.group:hover .parallax-img {
+    transform: scale(1.1) translateY(-10px);
+}
+
+/* Catalog Card Hover Offset */
+.catalog-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.catalog-card:hover {
+    transform: translateY(-15px);
+}
+
+/* Line Pattern Overlay */
+.line-pattern {
+    background: repeating-linear-gradient(
+        45deg,
+        rgba(0, 189, 253, 0.05),
+        rgba(0, 189, 253, 0.05) 10px,
+        transparent 10px,
+        transparent 20px
+    );
+}
+
+/* Logo Marquee Desktop */
+@keyframes scroll {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.logo-marquee-container {
+  overflow: hidden;
+  width: 100%;
+  mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, black 10%, black 90%, transparent);
+}
+
+.logo-track {
+  display: flex;
+  width: fit-content;
+  animation: scroll 60s linear infinite;
+}
+
+.logo-track:hover {
+  animation-play-state: paused;
+}
+
+/* WhatsApp Floating Button */
+@keyframes pulse-whatsapp {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 10px 30px rgba(37, 211, 102, 0.4);
+    }
+    50% {
+        transform: scale(1.06);
+        box-shadow: 0 15px 45px rgba(37, 211, 102, 0.6);
+    }
+}
+
+.fab-whatsapp {
+    animation: pulse-whatsapp 3s infinite ease-in-out;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.fab-whatsapp:hover {
+    animation: none;
+    transform: scale(1.1) translateY(-3px);
+}
+
+/* Micro-animations: Button Hover Effect */
+.btn-hover-effect {
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-hover-effect:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(0, 189, 253, 0.25);
+}
+
+.btn-hover-effect:active {
+    transform: translateY(1px);
+}
+
+/* Animations: Fade In Up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-fade-in-up {
+    opacity: 0;
+    animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.delay-100 { animation-delay: 0.1s; }
+.delay-200 { animation-delay: 0.2s; }
+.delay-300 { animation-delay: 0.3s; }
+
+
+/* ----------------------------------------------------
+   Mobile Specific Custom Styles
+   ---------------------------------------------------- */
+
+/* Logo Marquee Mobile */
+@keyframes scroll-mobile {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.logo-marquee-mobile {
+    overflow: hidden;
+    width: 100%;
+    mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 15%, black 85%, transparent);
+}
+
+.logo-track-mobile {
+    display: flex;
+    width: fit-content;
+    animation: scroll-mobile 30s linear infinite;
+}
+
+/* Mobile WhatsApp Floating Button */
+@keyframes pulse-whatsapp-mobile {
+    0%, 100% { transform: scale(1); box-shadow: 0 8px 24px rgba(37,211,102,0.4); }
+    50% { transform: scale(1.06); box-shadow: 0 12px 32px rgba(37,211,102,0.6); }
+}
+
+.fab-whatsapp-mobile {
+    animation: pulse-whatsapp-mobile 3s infinite ease-in-out;
+}
+
+/* Mobile Drawer Menu */
+.mobile-drawer {
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.drawer-closed {
+    transform: translateX(100%);
+}
+
+.drawer-open {
+    transform: translateX(0);
+}
+
+/* Mobile Bottom Sheet */
+.bottom-sheet {
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sheet-closed {
+    transform: translateY(100%);
+}
+
+.sheet-open {
+    transform: translateY(0);
+}
