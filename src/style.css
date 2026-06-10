@@ -1,6 +1,5 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
+@config "../tailwind.config.js";
 
 /* ----------------------------------------------------
    Global Custom Styles
@@ -35,7 +34,8 @@
 .reveal-on-scroll {
     opacity: 0;
     transform: translateY(30px);
-    transition: all 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+    transition: opacity 0.8s cubic-bezier(0.2, 1, 0.3, 1), transform 0.8s cubic-bezier(0.2, 1, 0.3, 1);
+    will-change: transform, opacity;
 }
 
 .reveal-on-scroll.active {
@@ -55,6 +55,7 @@
 
 .parallax-img {
     transition: transform 0.6s cubic-bezier(0.33, 1, 0.68, 1);
+    will-change: transform;
 }
 
 .group:hover .parallax-img {
@@ -63,7 +64,8 @@
 
 /* Catalog Card Hover Offset */
 .catalog-card {
-    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    will-change: transform;
 }
 
 .catalog-card:hover {
@@ -98,6 +100,7 @@
   display: flex;
   width: fit-content;
   animation: scroll 60s linear infinite;
+  will-change: transform;
 }
 
 .logo-track:hover {
@@ -128,7 +131,8 @@
 
 /* Micro-animations: Button Hover Effect */
 .btn-hover-effect {
-    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
 }
 
 .btn-hover-effect:hover {
@@ -155,6 +159,7 @@
 .animate-fade-in-up {
     opacity: 0;
     animation: fadeInUp 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    will-change: transform, opacity;
 }
 
 .delay-100 { animation-delay: 0.1s; }
@@ -183,6 +188,7 @@
     display: flex;
     width: fit-content;
     animation: scroll-mobile 30s linear infinite;
+    will-change: transform;
 }
 
 /* Mobile WhatsApp Floating Button */
@@ -198,6 +204,7 @@
 /* Mobile Drawer Menu */
 .mobile-drawer {
     transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
 }
 
 .drawer-closed {
@@ -211,6 +218,7 @@
 /* Mobile Bottom Sheet */
 .bottom-sheet {
     transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    will-change: transform;
 }
 
 .sheet-closed {
